@@ -1,10 +1,10 @@
-# Khóa luận (LaTeX) — mã nguồn văn bản
+# Mã nguồn LaTeX của bản v1
 
-Đây là thư mục **làm việc**. Bản bàn giao của mỗi đợt nằm ở `vN/khoa_luan_vN_overleaf.zip`.
+Thư mục này thuộc **bản v1**, gói bàn giao là `v1/khoa_luan_v1_overleaf.zip`. Báo cáo hiện tại là bản v2, xem [`v2/`](../v2/README.md).
 
 ## Biên dịch trên Overleaf
 
-1. Overleaf: **New Project → Upload Project** → chọn tệp `.zip` trong thư mục `vN/`.
+1. Overleaf: **New Project → Upload Project** → chọn tệp `.zip` trong thư mục `v1/`.
 2. **Menu → Settings**: Compiler = **pdfLaTeX**, Main document = `main.tex`.
 3. Bấm **Recompile** (Overleaf tự chạy BibTeX cho tài liệu tham khảo).
 

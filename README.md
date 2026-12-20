@@ -1,79 +1,86 @@
-# Học thói quen sinh hoạt của từng cư dân trong nhà thông minh nhiều người
+# PHCL: học liên tục thói quen của từng cư dân trong nhà thông minh nhiều người
 
 | | |
 |---|---|
-| **Đề tài** | Học thói quen sinh hoạt của từng cư dân trong nhà thông minh nhiều người từ dữ liệu cảm biến môi trường |
-| **Loại** | Khóa luận tốt nghiệp, ngành Khoa học máy tính, UET-VNU |
+| **Đề tài** | Nghiên cứu phương pháp học liên tục thói quen sinh hoạt của từng cư dân trong nhà thông minh nhiều người |
+| **Loại** | Dự án khoa học, hướng tới khóa luận tốt nghiệp ngành Khoa học máy tính, UET-VNU |
 | **Sinh viên** | Nguyễn Văn Biển |
 | **Giảng viên hướng dẫn** | TS. Vũ Thị Hồng Nhạn |
-| **Trạng thái** | Bản v1 (11/2026) — khóa luận 5 chương, slide, báo cáo tiến độ |
 
-Khi trong nhà có hai người, cảm biến môi trường (chuyển động, cửa, nhiệt độ) không biết ai đã kích hoạt
-nó. Khóa luận tìm **thói quen của từng người** từ luồng sự kiện trộn lẫn đó. Ví dụ: *"R2 uống thuốc
-khoảng 07:08 các ngày thường"*, tách khỏi *"ăn sáng chung khoảng 07:15"* dù hai việc dùng cùng cảm biến
-bếp. Sau đó dùng thói quen để **phát hiện ngày bỏ thuốc**.
+Cảm biến chuyển động chỉ biết có người đi qua, không biết đó là ai, và nếp sống thì thay đổi theo thời gian.
+**PHCL** (Per-resident Habit Continual Learning) là kiến trúc học thói quen của từng người, học tiếp từ dữ liệu
+mới mà không đọc lại toàn bộ lịch sử.
 
-Đề tài phát triển từ đề tài thực tập "Học thói quen của con người trong ngôi nhà thông minh". Dự án thực
-tập là một dự án **riêng**, không thuộc repo này. Tài liệu định hướng chính: luận án tiến sĩ của Dong
-Chen (AUT, 2021) về nhận dạng hoạt động trong nhà nhiều người.
+| Tầng | Nhiệm vụ | Học tiếp |
+|---|---|---|
+| 1. Biểu diễn | Đồ thị cảm biến học từ dữ liệu, vector đặc trưng cửa sổ 20 sự kiện | Dựng một lần từ 14 ngày đầu |
+| 2. Nhận dạng | Cặp (cư dân, hoạt động), tập chuyên gia có trọng số theo từng hoạt động, bộ đệm cố định | Mỗi tuần |
+| 3. Bộ nhớ thói quen | Mỗi nút là một thói quen: giờ, độ mạnh dài hạn và ngắn hạn, trạng thái ứng viên / hoạt động / ngủ | Mỗi ngày |
 
-## Ba câu hỏi nghiên cứu
+## Kết quả chính
 
-| | Câu hỏi |
-|---|---|
-| RQ1 | Gán các đoạn sự kiện cảm biến cho đúng **(người, hoạt động)** chính xác đến đâu? |
-| RQ2 | Thói quen của từng người tìm được đúng đến đâu so với đáp án? Lỗi nhận dạng lan truyền sang thói quen thế nào? |
-| RQ3 | Thói quen có phát hiện được ngày bỏ thuốc không? |
+Đánh giá trên ba nhà CASAS có hai cư dân: Cairo, Tulum1, Tulum2.
+
+| Thí nghiệm | PHCL | So sánh |
+|---|---|---|
+| TN1. Nhận dạng học tiếp theo tuần (macro-F1 trung bình) | **0,445** | Học lại toàn bộ 0,436; học một lần 0,319 |
+| TN1. Thời gian học tầng 2 | **4,9 đến 10,4 giây** | Học lại toàn bộ: 91,5 đến 389 giây (chậm hơn 19 đến 54 lần) |
+| TN2. Học mới và nhớ cũ, môi trường mô phỏng (F1) | **0,938** | Kiểu CASAS/PAM 0,934; quét cửa sổ 0,919 |
+| TN3. Thói quen từ nhãn thật (F1) | **0,393** | Kiểu CASAS/PAM 0,380; quét cửa sổ 0,357 |
+| TN4. Từ cảm biến tới thói quen (F1) | 0,310 | Quét cửa sổ tốt hơn: **0,326** |
+
+Hạn chế: khi đầu vào là nhãn do tầng 2 dự đoán (TN4), PHCL còn kém quét cửa sổ. Nhận dạng vẫn là nút thắt.
+
+## Báo cáo và slide
+
+- [`v2/slide_v2.html`](v2/slide_v2.html): slide, tải về và mở bằng trình duyệt.
+- [`v2/bao_cao_v2_overleaf.zip`](v2/bao_cao_v2_overleaf.zip): báo cáo LaTeX, cách mở ở [`v2/README.md`](v2/README.md).
 
 ## Cài đặt
 
-Python 3.10+. **Trên Windows**, nếu đường dẫn thư mục có ký tự tiếng Việt, hãy tạo môi trường ảo ở một
-đường dẫn chỉ gồm ký tự ASCII (ví dụ `C:\Users\<tên>\.venvs\kltn`). `threadpoolctl` của scikit-learn
-không nạp được DLL qua đường dẫn có dấu.
+Python 3.10+. Trên Windows, nếu đường dẫn thư mục có dấu tiếng Việt, hãy tạo môi trường ảo ở đường dẫn ASCII.
 
 ```bash
 python -m venv C:/Users/<tên>/.venvs/kltn
-C:/Users/<tên>/.venvs/kltn/Scripts/python -m pip install -e ".[dev]"
+C:/Users/<tên>/.venvs/kltn/Scripts/python -m pip install -e ".[dev]" river python-docx
 ```
 
-## Dữ liệu
+Dữ liệu: tải `new_labeled_data.zip` (CC BY 4.0) từ [Zenodo 17180309](https://zenodo.org/records/17180309),
+đặt vào `data/raw/casas/`.
 
-Tải `new_labeled_data.zip` (33 MB, giấy phép CC BY 4.0) từ
-[Zenodo 17180309](https://zenodo.org/records/17180309) và đặt vào `data/raw/casas/`. Gồm 5 nhà: Cairo,
-Tulum1, Tulum2 (2 người), Milan, Aruba (1 người).
-
-## Chạy lại toàn bộ
+## Chạy lại
 
 ```bash
-python -m mrhabits.cli run        # thực nghiệm 5 nhà -> results/<nhà>/  (khoảng 1 giờ trên CPU)
-python -m mrhabits.cli figures    # bảng LaTeX và hình -> thesis/tables, thesis/figures
-python -m pytest                  # kiểm thử
+export PYTHONPATH=src PYTHONUTF8=1
+python -m mrhabits.experiments_v2 rec cairo             # TN1 (lặp lại cho tulum1, tulum2)
+python -m mrhabits.experiments_v2 arf cairo             # ARF, nhãn tức thời
+python -m mrhabits.experiments_v2 delay cairo shuffle   # ARF, nhãn đến cuối tuần
+python -m mrhabits.cost_rec                             # chi phí tầng 2 (chạy khi máy rảnh)
+python -m mrhabits.experiments_habit                    # TN2, TN3, TN4, chi phí tầng 3
+python -m mrhabits.response                             # phân tích đáp ứng của bộ nhớ
+python du_an/texts_v2.py                                # nhận xét kèm số liệu
+python du_an/figures.py                                 # hình cho slide
+python du_an/figures.py bao_cao                         # hình cho báo cáo
+python du_an/build_slides.py v2                         # slide HTML
+python du_an/build_latex.py v2/tex                      # gói Overleaf
+python -m pytest
 ```
 
 ## Cấu trúc
 
 ```text
-v1/               BẢN BÀN GIAO ĐỢT 1 — mở thư mục này trước
-  khoa_luan_v1_overleaf.zip   khóa luận LaTeX, tải thẳng lên Overleaf
-  slide_v1.pdf                slide báo cáo
-  bao_cao_tien_do_v1.docx     báo cáo tiến độ gửi giảng viên hướng dẫn (kèm .md)
-  BAN_GIAO_v1.md              hướng dẫn bàn giao: đọc gì, chạy lại thế nào, việc cần làm
-  dinh_nghia_de_tai.md        định nghĩa đề tài, phạm vi đã chốt
-  nhat_ky_thuc_nghiem.md      mọi quyết định thiết kế kèm lý do
-src/mrhabits/     mã nguồn (đọc dữ liệu, cấu trúc nhà, nhận dạng, thói quen, baseline,
-                  lỗi lan truyền, phát hiện bỏ thuốc, chạy thực nghiệm, sinh hình/bảng)
-tests/            kiểm thử (pytest)
-data/raw/casas/   dữ liệu CASAS (tải từ Zenodo, không đưa lên git)
-results/          kết quả thực nghiệm (CSV, JSON)
-thesis/           mã nguồn LaTeX của khóa luận (thư mục làm việc)
-slides/           mã nguồn HTML của slide (xuất PDF bằng trình duyệt)
+v2/            bản bàn giao hiện tại: slide HTML và gói Overleaf của báo cáo
+v1/            bản bàn giao đợt 1 (khóa luận Overleaf, slide)
+src/mrhabits/  mã nguồn; phần của PHCL: topology, recognition, incremental, memory, habit_stream
+du_an/         nội dung báo cáo (markdown), slide, hình và mã dựng
+results_v2/    kết quả thực nghiệm của PHCL (CSV, JSON)
+results/, thesis/, slides/   kết quả và mã nguồn của bản v1
+tests/         kiểm thử
 ```
 
-Mỗi đợt làm việc có **một thư mục bàn giao** `v1/`, `v2/`, `v3/`…
+## Tài liệu nền
 
-## Tài liệu tham khảo chính
-
-- D. Chen. *Sensor-based Human Activity Recognition in a Multi-resident Smart Home Environment.* PhD thesis, AUT, 2021.
-- D. J. Cook et al. *CASAS: A Smart Home in a Box.* IEEE Computer, 2013.
-- T. Wang, D. J. Cook. *sMRT: Multi-Resident Tracking in Smart Homes With Sensor Vectorization.* IEEE TPAMI, 2021.
-- A. Karpekov et al. *DISCOVER: Identifying Patterns of Daily Living in Human Activities from Smart Home Data.* arXiv:2503.01733, 2025.
+- D. Chen. *Sensor-based Human Activity Recognition in a Multi-resident Smart Home Environment.* Luận án tiến sĩ, AUT, 2021.
+- P. Rashidi, D. J. Cook. *Keeping the Resident in the Loop: Adapting the Smart Home to the User.* IEEE Trans. SMC-A, 2009.
+- R. Elwell, R. Polikar. *Incremental Learning of Concept Drift in Nonstationary Environments.* IEEE Trans. Neural Networks, 2011.
+- D. J. Cook và cộng sự. *CASAS: A Smart Home in a Box.* IEEE Computer, 2013.

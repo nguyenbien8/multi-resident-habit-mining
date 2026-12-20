@@ -157,7 +157,7 @@ class GRURecognizer:
 
     # Cấu hình mặc định chọn theo mất mát trên tập kiểm định Cairo trong 3 cấu
     # hình thử (64/0.2/1e-3/0: 0.3626; 32/0.3/5e-4/1e-4: 0.3645;
-    # 32/0.5/3e-4/1e-3: 0.3772) — xem v1/nhat_ky_thuc_nghiem.md.
+    # 32/0.5/3e-4/1e-3: 0.3772).
     def __init__(self, topo: Topology, W: int = 30, hidden: int = 64, epochs: int = 15,
                  batch: int = 512, lr: float = 1e-3, weight_decay: float = 0.0,
                  dropout: float = 0.2, seed: int = 0, patience: int = 3):

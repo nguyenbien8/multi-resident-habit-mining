@@ -494,7 +494,7 @@ def fig_activity_hours(res: Path, figdir: Path, home: str = "cairo"):
     for i, a in enumerate(acts):
         g = ep[ep["activity"] == a]
         r = g["resident"].iloc[0]
-        lab = {"R1": "Gắn với R1", "R2": "Gắn với R2", "H": "Chung của hộ"}[r]
+        lab = {"R1": "Gắn với R1", "R2": "Gắn với R2", "H": "Không ghi người"}[r]
         ax.scatter(g["h"], i + rng.uniform(-0.22, 0.22, len(g)), s=7, color=col[r], alpha=0.7,
                    linewidths=0, label=None if lab in seen else lab)
         seen.add(lab)

@@ -1,0 +1,6 @@
+tulum2 static 0.351 fit tuần cuối 0.0 s, giữ 63878
+tulum2 last 0.423 fit tuần cuối 11.0 s, giữ 24996
+tulum2 retrain 0.453 fit tuần cuối 432.7 s, giữ 528876
+tulum2 rifk 0.457 fit tuần cuối 7.3 s, giữ 7799
+tulum2 rifk-replay 0.459 fit tuần cuối 6.8 s, giữ 5157
+tulum2 rifk-class 0.456 fit tuần cuối 8.6 s, giữ 7799
