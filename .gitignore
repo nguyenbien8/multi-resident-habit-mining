@@ -30,3 +30,6 @@ thesis/*.synctex.gz
 thesis/*.fdb_latexmk
 thesis/*.fls
 
+# Bản bàn giao, chỉ giữ trên máy
+/v1/
+/v2/

@@ -1,10 +1,10 @@
 # Mã nguồn LaTeX của bản v1
 
-Thư mục này thuộc **bản v1**, gói bàn giao là `v1/khoa_luan_v1_overleaf.zip`. Báo cáo hiện tại là bản v2, xem [`v2/`](../v2/README.md).
+Thư mục này thuộc **bản v1**. Báo cáo hiện tại là bản v2, nội dung và mã dựng ở [`du_an/`](../du_an/).
 
 ## Biên dịch trên Overleaf
 
-1. Overleaf: **New Project → Upload Project** → chọn tệp `.zip` trong thư mục `v1/`.
+1. Nén nội dung thư mục này thành tệp `.zip`, rồi trên Overleaf chọn **New Project → Upload Project**.
 2. **Menu → Settings**: Compiler = **pdfLaTeX**, Main document = `main.tex`.
 3. Bấm **Recompile** (Overleaf tự chạy BibTeX cho tài liệu tham khảo).
 

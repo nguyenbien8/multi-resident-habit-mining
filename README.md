@@ -31,11 +31,6 @@ mới mà không đọc lại toàn bộ lịch sử.
 
 Hạn chế: khi đầu vào là nhãn do tầng 2 dự đoán (TN4), PHCL còn kém quét cửa sổ. Nhận dạng vẫn là nút thắt.
 
-## Báo cáo và slide
-
-- [`v2/slide_v2.html`](v2/slide_v2.html): slide, tải về và mở bằng trình duyệt.
-- [`v2/bao_cao_v2_overleaf.zip`](v2/bao_cao_v2_overleaf.zip): báo cáo LaTeX, cách mở ở [`v2/README.md`](v2/README.md).
-
 ## Cài đặt
 
 Python 3.10+. Trên Windows, nếu đường dẫn thư mục có dấu tiếng Việt, hãy tạo môi trường ảo ở đường dẫn ASCII.
@@ -66,11 +61,12 @@ python du_an/build_latex.py v2/tex                      # gói Overleaf
 python -m pytest
 ```
 
+Slide và gói Overleaf được dựng ra thư mục `v2/` trên máy, không lưu trong repo. Mở gói Overleaf bằng
+**New Project → Upload Project**, trình biên dịch pdfLaTeX, tệp chính `main.tex`.
+
 ## Cấu trúc
 
 ```text
-v2/            bản bàn giao hiện tại: slide HTML và gói Overleaf của báo cáo
-v1/            bản bàn giao đợt 1 (khóa luận Overleaf, slide)
 src/mrhabits/  mã nguồn; phần của PHCL: topology, recognition, incremental, memory, habit_stream
 du_an/         nội dung báo cáo (markdown), slide, hình và mã dựng
 results_v2/    kết quả thực nghiệm của PHCL (CSV, JSON)
