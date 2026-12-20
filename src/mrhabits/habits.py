@@ -1,6 +1,6 @@
 """Định nghĩa thói quen, khai phá thói quen (H) và so khớp với đáp án.
 
-Thói quen (văn bản định nghĩa đề tài, mục 3): tập các lần thực hiện **cùng một
+Thói quen: tập các lần thực hiện **cùng một
 hoạt động, bởi cùng một người**, giờ bắt đầu lệch nhau không quá ~30 phút, xuất
 hiện ở ít nhất 50% số ngày quan sát.
 

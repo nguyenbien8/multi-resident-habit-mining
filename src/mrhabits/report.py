@@ -1,4 +1,4 @@
-"""Sinh bảng (LaTeX, CSV) và hình (PDF + PNG) cho khóa luận từ ``results/``.
+"""Sinh bảng (LaTeX, CSV) và hình (PDF + PNG) từ ``results/``.
 
 Hình theo bảng màu tham chiếu đã kiểm định (thứ tự cố định, không xoay vòng),
 nền trắng cho bản in, nét mảnh, lưới mờ, chú giải luôn có khi ≥ 2 chuỗi.
@@ -387,7 +387,7 @@ def fig_b0_failure(res: Path, figdir: Path):
     for i, (c, lab) in enumerate(cats):
         g = S[S["label"] == c]
         ax.scatter(g["h"], rng.uniform(-0.35, 0.35, len(g)), s=14, color=SERIES[i], label=lab, linewidths=0)
-    # Cụm B0 của vùng bếp (DBSCAN như đề tài thực tập): vẽ phạm vi 10–90% giờ bắt đầu.
+    # Cụm B0 của vùng bếp (DBSCAN): vẽ phạm vi 10–90% giờ bắt đầu.
     import math
     from sklearn.cluster import DBSCAN
     from .habits import R as RAD, circ_window

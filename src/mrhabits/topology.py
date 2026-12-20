@@ -6,7 +6,7 @@ kích hoạt chúng liên tiếp trong vài giây. Từ đó có:
 - ``hops[i, j]``: số bước ngắn nhất trên đồ thị kề (dùng để tách người ở B1 và
   làm đặc trưng "nhảy xa" cho mô hình học);
 - ``zone[s]``: vùng của cảm biến, phân cụm phổ trên ma trận chuyển tiếp. Vùng
-  đóng vai trò "phòng" của phương pháp thực tập khi bộ dữ liệu không ghi phòng.
+  đóng vai trò "phòng" khi bộ dữ liệu không ghi phòng.
 
 Chỉ dùng dữ liệu của các **ngày huấn luyện**.
 """

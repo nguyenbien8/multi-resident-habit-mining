@@ -1,4 +1,4 @@
-"""Thí nghiệm bản v2: học tiếp ở tầng nhận dạng (theo tuần) và đầu-cuối tới bộ nhớ thói quen.
+"""Thí nghiệm học liên tục: học tiếp ở tầng nhận dạng (theo tuần) và đầu-cuối tới bộ nhớ thói quen.
 
 Chạy: ``python -m mrhabits.experiments_v2 rec <nhà> [arf]`` (ghi vào ``results_v2/``).
 Dữ liệu được đưa vào theo đúng thứ tự thời gian. Mỗi tuần: dự đoán trước, chấm điểm, rồi mới học.

@@ -1,6 +1,6 @@
 """Baseline không dùng nhãn khi khai phá thói quen.
 
-- **B0** — phương pháp của đề tài thực tập: gom sự kiện thành *phiên* (ở liên
+- **B0** — phân cụm theo vùng: gom sự kiện thành *phiên* (ở liên
   tục trong một vùng), biểu diễn phiên bằng (giờ trên vòng tròn, thời lượng
   log), chạy DBSCAN theo từng vùng, giữ cụm xuất hiện ≥ 50% số ngày. Không tách
   người: hai người hoạt động xen kẽ làm phiên bị cắt vụn và trộn lẫn.
@@ -104,7 +104,7 @@ def label_sessions(S: pd.DataFrame, episodes: pd.DataFrame) -> np.ndarray:
 def zone_habits(S: pd.DataFrame, obs_days: list, episodes: pd.DataFrame, *,
                 eps: float = 0.5, dur_weight: float = 0.5, freq_thr: float = 0.5,
                 min_labeled: float = 0.2, source: str = "B0") -> tuple[list[Habit], int]:
-    """DBSCAN theo từng vùng như đề tài thực tập; trả về (thói quen có nhãn,
+    """DBSCAN theo từng vùng (B0); trả về (thói quen có nhãn,
     số thói quen không gán được nhãn)."""
     n_days = len(obs_days)
     ms = max(5, math.ceil(0.2 * n_days))

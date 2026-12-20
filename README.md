@@ -1,82 +1,132 @@
-# PHCL: học liên tục thói quen của từng cư dân trong nhà thông minh nhiều người
+# PHCL: Per-resident Habit Continual Learning
 
-| | |
-|---|---|
-| **Đề tài** | Nghiên cứu phương pháp học liên tục thói quen sinh hoạt của từng cư dân trong nhà thông minh nhiều người |
-| **Loại** | Dự án khoa học, hướng tới khóa luận tốt nghiệp ngành Khoa học máy tính, UET-VNU |
-| **Sinh viên** | Nguyễn Văn Biển |
-| **Giảng viên hướng dẫn** | TS. Vũ Thị Hồng Nhạn |
+Học liên tục thói quen sinh hoạt của từng cư dân trong nhà thông minh nhiều người, chỉ từ cảm biến môi trường.
 
-Cảm biến chuyển động chỉ biết có người đi qua, không biết đó là ai, và nếp sống thì thay đổi theo thời gian.
-**PHCL** (Per-resident Habit Continual Learning) là kiến trúc học thói quen của từng người, học tiếp từ dữ liệu
-mới mà không đọc lại toàn bộ lịch sử.
+![Python](https://img.shields.io/badge/python-3.10%2B-3776AB) ![Dataset](https://img.shields.io/badge/dataset-CASAS-1B8F5A)
 
-| Tầng | Nhiệm vụ | Học tiếp |
-|---|---|---|
-| 1. Biểu diễn | Đồ thị cảm biến học từ dữ liệu, vector đặc trưng cửa sổ 20 sự kiện | Dựng một lần từ 14 ngày đầu |
-| 2. Nhận dạng | Cặp (cư dân, hoạt động), tập chuyên gia có trọng số theo từng hoạt động, bộ đệm cố định | Mỗi tuần |
-| 3. Bộ nhớ thói quen | Mỗi nút là một thói quen: giờ, độ mạnh dài hạn và ngắn hạn, trạng thái ứng viên / hoạt động / ngủ | Mỗi ngày |
+> **English.** PHCL learns the daily habits of each resident in a multi-resident smart home from ambient sensors only.
+> It updates its activity recogniser weekly and its habit memory daily, without re-reading the full history.
 
-## Kết quả chính
+## Bài toán
 
-Đánh giá trên ba nhà CASAS có hai cư dân: Cairo, Tulum1, Tulum2.
+Cảm biến chuyển động chỉ biết có người đi qua, không biết đó là ai. Khi hai người ở chung, sự kiện của họ trộn vào nhau.
+Nếp sống cũng thay đổi theo thời gian, nên mô hình học một lần sẽ dần lạc hậu, còn học lại từ đầu mỗi tuần thì tốn kém.
 
-| Thí nghiệm | PHCL | So sánh |
-|---|---|---|
-| TN1. Nhận dạng học tiếp theo tuần (macro-F1 trung bình) | **0,445** | Học lại toàn bộ 0,436; học một lần 0,319 |
-| TN1. Thời gian học tầng 2 | **4,9 đến 10,4 giây** | Học lại toàn bộ: 91,5 đến 389 giây (chậm hơn 19 đến 54 lần) |
-| TN2. Học mới và nhớ cũ, môi trường mô phỏng (F1) | **0,938** | Kiểu CASAS/PAM 0,934; quét cửa sổ 0,919 |
-| TN3. Thói quen từ nhãn thật (F1) | **0,393** | Kiểu CASAS/PAM 0,380; quét cửa sổ 0,357 |
-| TN4. Từ cảm biến tới thói quen (F1) | 0,310 | Quét cửa sổ tốt hơn: **0,326** |
+PHCL nhận dòng sự kiện trộn và trả về, sau mỗi ngày, danh sách thói quen hiện tại: *ai*, *làm gì*, *vào khoảng mấy giờ*.
 
-Hạn chế: khi đầu vào là nhãn do tầng 2 dự đoán (TN4), PHCL còn kém quét cửa sổ. Nhận dạng vẫn là nút thắt.
+## Kiến trúc
+
+![Kiến trúc PHCL](docs/images/architecture.png)
+
+| Tầng | Nhiệm vụ | Cập nhật | Mã nguồn |
+|---|---|---|---|
+| 1. Biểu diễn | Học đồ thị cảm biến từ dữ liệu, tạo vector đặc trưng cho cửa sổ 20 sự kiện | Một lần, từ 14 ngày đầu | [`topology.py`](src/mrhabits/topology.py), [`recognition.py`](src/mrhabits/recognition.py) |
+| 2. Nhận dạng | Nhận ra cặp (cư dân, hoạt động) bằng tập chuyên gia có trọng số riêng cho từng hoạt động, kèm bộ đệm cố định | Mỗi tuần | [`incremental.py`](src/mrhabits/incremental.py) |
+| 3. Bộ nhớ thói quen | Lưu mỗi thói quen thành một nút có giờ, độ mạnh dài hạn và ngắn hạn | Mỗi ngày | [`memory.py`](src/mrhabits/memory.py) |
+
+Thói quen bị ngưng không bị xóa ngay mà chuyển sang trạng thái *ngủ*. Khi quay lại, nó được nhớ ra thay vì phải học từ đầu.
+
+![Vòng đời của một thói quen](docs/images/habit_states.png)
+
+## Kết quả
+
+Đánh giá trên ba nhà có hai cư dân của CASAS (Cairo, Tulum1, Tulum2), theo nguyên tắc dự đoán trước, học sau.
+
+**Nhận dạng học tiếp theo tuần** (macro-F1):
+
+| Phương pháp | Cairo | Tulum1 | Tulum2 | Trung bình |
+|---|---|---|---|---|
+| Học một lần | 0,305 | 0,302 | 0,351 | 0,319 |
+| Chỉ học tuần mới nhất | 0,344 | 0,418 | 0,423 | 0,395 |
+| Huấn luyện lại toàn bộ | 0,390 | 0,466 | 0,453 | 0,436 |
+| **PHCL** | **0,401** | **0,478** | **0,457** | **0,445** |
+
+![macro-F1 theo tuần](docs/images/weekly_f1.png)
+
+**Thời gian học thêm một tuần dữ liệu** (giây):
+
+| Phương pháp | Cairo | Tulum1 | Tulum2 |
+|---|---|---|---|
+| Huấn luyện lại toàn bộ | 198,1 | 91,5 | 389,0 |
+| **PHCL** | **10,4** | **4,9** | **7,2** |
+
+**Học thói quen** (F1):
+
+| Thí nghiệm | PHCL | Kiểu CASAS/PAM | Quét cửa sổ gần nhất |
+|---|---|---|---|
+| Môi trường mô phỏng có thói quen mới, mất và quay lại | **0,938** | 0,934 | 0,919 |
+| Dự báo ngày kế tiếp, từ nhãn thật | **0,393** | 0,380 | 0,357 |
+
+**Hạn chế.** Khi chạy trọn đường từ cảm biến tới thói quen, PHCL đạt F1 0,310, thấp hơn quét cửa sổ (0,326) trên cùng
+đầu vào. Nguyên nhân chính là lỗi lặp lại của tầng nhận dạng, đây cũng là hướng cải thiện tiếp theo.
 
 ## Cài đặt
 
-Python 3.10+. Trên Windows, nếu đường dẫn thư mục có dấu tiếng Việt, hãy tạo môi trường ảo ở đường dẫn ASCII.
+Cần Python 3.10 trở lên.
 
 ```bash
-python -m venv C:/Users/<tên>/.venvs/kltn
-C:/Users/<tên>/.venvs/kltn/Scripts/python -m pip install -e ".[dev]" river python-docx
-```
-
-Dữ liệu: tải `new_labeled_data.zip` (CC BY 4.0) từ [Zenodo 17180309](https://zenodo.org/records/17180309),
-đặt vào `data/raw/casas/`.
-
-## Chạy lại
-
-```bash
-export PYTHONPATH=src PYTHONUTF8=1
-python -m mrhabits.experiments_v2 rec cairo             # TN1 (lặp lại cho tulum1, tulum2)
-python -m mrhabits.experiments_v2 arf cairo             # ARF, nhãn tức thời
-python -m mrhabits.experiments_v2 delay cairo shuffle   # ARF, nhãn đến cuối tuần
-python -m mrhabits.cost_rec                             # chi phí tầng 2 (chạy khi máy rảnh)
-python -m mrhabits.experiments_habit                    # TN2, TN3, TN4, chi phí tầng 3
-python -m mrhabits.response                             # phân tích đáp ứng của bộ nhớ
-python du_an/texts_v2.py                                # nhận xét kèm số liệu
-python du_an/figures.py                                 # hình cho slide
-python du_an/figures.py bao_cao                         # hình cho báo cáo
-python du_an/build_slides.py v2                         # slide HTML
-python du_an/build_latex.py v2/tex                      # gói Overleaf
+git clone https://github.com/nguyenbien8/multi-resident-habit-mining.git
+cd multi-resident-habit-mining
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+python -m pip install -e ".[dev,arf]"
 python -m pytest
 ```
 
-Slide và gói Overleaf được dựng ra thư mục `v2/` trên máy, không lưu trong repo. Mở gói Overleaf bằng
-**New Project → Upload Project**, trình biên dịch pdfLaTeX, tệp chính `main.tex`.
+Trên Windows, nên đặt môi trường ảo ở đường dẫn không có dấu tiếng Việt.
+
+## Dùng thử bộ nhớ thói quen
+
+Không cần tải dữ liệu:
+
+```python
+from mrhabits.memory import HabitMemory
+
+memory = HabitMemory()
+for _ in range(20):                                       # 20 ngày, uống thuốc lúc khoảng 7:15
+    memory.update_day({("R2", "Take_Medicine"): [7.25]})
+
+for resident, activity, hour, strength in memory.habits():
+    print(resident, activity, hour, strength)             # R2 Take_Medicine 7.25 1.0
+```
+
+## Chạy lại thí nghiệm
+
+Tải `new_labeled_data.zip` (CC BY 4.0) từ [Zenodo 17180309](https://zenodo.org/records/17180309) và đặt vào `data/raw/casas/`.
+
+```bash
+# Nhận dạng: chạy cho từng nhà
+for home in cairo tulum1 tulum2; do
+  python -m mrhabits.experiments_v2 rec $home             # PHCL và các phương pháp đối chứng
+  python -m mrhabits.experiments_v2 arf $home             # ARF, nhãn đến ngay
+  python -m mrhabits.experiments_v2 delay $home shuffle   # ARF, nhãn đến cuối tuần
+done
+
+python -m mrhabits.experiments_habit   # bộ nhớ thói quen, cần kết quả của bước trên
+python -m mrhabits.cost_rec            # đo chi phí học
+python -m mrhabits.response            # phân tích thời gian đáp ứng
+```
+
+Kết quả được ghi vào `results_v2/`.
 
 ## Cấu trúc
 
 ```text
-src/mrhabits/  mã nguồn; phần của PHCL: topology, recognition, incremental, memory, habit_stream
-du_an/         nội dung báo cáo (markdown), slide, hình và mã dựng
-results_v2/    kết quả thực nghiệm của PHCL (CSV, JSON)
-results/, thesis/, slides/   kết quả và mã nguồn của bản v1
-tests/         kiểm thử
+src/mrhabits/   mã nguồn
+tests/          kiểm thử
+data/           nơi đặt dữ liệu tải về
+results_v2/     kết quả của PHCL
+results/        kết quả của các thí nghiệm học ngoại tuyến ban đầu (mrhabits.cli)
+docs/images/    hình minh họa
 ```
 
-## Tài liệu nền
+## Tài liệu tham khảo
 
 - D. Chen. *Sensor-based Human Activity Recognition in a Multi-resident Smart Home Environment.* Luận án tiến sĩ, AUT, 2021.
 - P. Rashidi, D. J. Cook. *Keeping the Resident in the Loop: Adapting the Smart Home to the User.* IEEE Trans. SMC-A, 2009.
 - R. Elwell, R. Polikar. *Incremental Learning of Concept Drift in Nonstationary Environments.* IEEE Trans. Neural Networks, 2011.
 - D. J. Cook và cộng sự. *CASAS: A Smart Home in a Box.* IEEE Computer, 2013.
+
+## Tác giả
+
+Nguyễn Văn Biển, Trường Đại học Công nghệ, ĐHQGHN. Giảng viên hướng dẫn: TS. Vũ Thị Hồng Nhạn.

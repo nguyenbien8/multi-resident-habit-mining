@@ -14,22 +14,16 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 
-# Kết quả: giữ CSV/JSON (khóa luận trích dẫn), bỏ xác suất dự đoán (lớn, tái tạo được)
+# Kết quả: giữ CSV/JSON, bỏ tệp trung gian (tái tạo được)
 results/*/pred_*.npz
+results/stdout.txt
+results_v2/*.pkl
+*.log
 
-# LaTeX build
-thesis/*.aux
-thesis/*.log
-thesis/*.out
-thesis/*.toc
-thesis/*.lof
-thesis/*.lot
-thesis/*.bbl
-thesis/*.blg
-thesis/*.synctex.gz
-thesis/*.fdb_latexmk
-thesis/*.fls
-
-# Bản bàn giao, chỉ giữ trên máy
+# Tài liệu và cấu hình cá nhân, chỉ giữ trên máy
 /v1/
 /v2/
+/du_an/
+/thesis/
+/slides/
+.vscode/

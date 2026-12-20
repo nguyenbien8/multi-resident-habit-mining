@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mrhabits"
 version = "0.1.0"
-description = "Học thói quen của từng cư dân trong nhà thông minh nhiều người từ cảm biến môi trường"
+description = "PHCL: học liên tục thói quen của từng cư dân trong nhà thông minh nhiều người"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "nguyenbien8" }]
@@ -20,6 +20,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+arf = ["river"]
 dev = ["pytest>=7.4"]
 
 [project.scripts]

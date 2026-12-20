@@ -1,6 +1,6 @@
 """RQ3 — dùng thói quen để phát hiện ngày bỏ thuốc.
 
-Quy trình (văn bản định nghĩa đề tài, mục 7–8):
+Quy trình:
 
 1. **Thói quen chuẩn** của hoạt động đích (ví dụ ``R2_Take_Medicine``) học từ
    nhãn của các ngày huấn luyện bằng chính định nghĩa thói quen. Cửa sổ phát

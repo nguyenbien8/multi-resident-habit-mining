@@ -1,7 +1,0 @@
-[{'home': 'cairo', 'method': 'nochange', 'block': 1, 'macro_f1': 0.9728160111911576}, {'home': 'cairo', 'method': 'arf_delay', 'block': 1, 'macro_f1': 0.07162970992067755}]
-[{'home': 'cairo', 'method': 'nochange', 'block': 2, 'macro_f1': 0.9700075283005639}, {'home': 'cairo', 'method': 'arf_delay', 'block': 2, 'macro_f1': 0.014434565663684694}]
-[{'home': 'cairo', 'method': 'nochange', 'block': 3, 'macro_f1': 0.9687321625195658}, {'home': 'cairo', 'method': 'arf_delay', 'block': 3, 'macro_f1': 0.00030165912518853697}]
-[{'home': 'cairo', 'method': 'nochange', 'block': 4, 'macro_f1': 0.9673624407864124}, {'home': 'cairo', 'method': 'arf_delay', 'block': 4, 'macro_f1': 0.025715862911756596}]
-[{'home': 'cairo', 'method': 'nochange', 'block': 5, 'macro_f1': 0.9656366085535519}, {'home': 'cairo', 'method': 'arf_delay', 'block': 5, 'macro_f1': 0.001431959547142793}]
-[{'home': 'cairo', 'method': 'nochange', 'block': 6, 'macro_f1': 0.9700983567193995}, {'home': 'cairo', 'method': 'arf_delay', 'block': 6, 'macro_f1': 0.03217329470755147}]
-cairo {'arf_delay': 0.02428117531266694, 'nochange': 0.9691088513451085}

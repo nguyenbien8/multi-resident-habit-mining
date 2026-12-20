@@ -92,7 +92,7 @@ def load_home(name: str, zip_path: Path | str = DEFAULT_ZIP,
               min_day_ratio: float = 0.2) -> HomeData:
     """Đọc một nhà, sắp xếp theo thời gian, lọc ngày thiếu dữ liệu.
 
-    Quy tắc lọc (cố định trong văn bản định nghĩa đề tài): bỏ ngày có số sự
+    Quy tắc lọc: bỏ ngày có số sự
     kiện dưới ``min_day_ratio`` × trung vị số sự kiện mỗi ngày.
     """
     if name not in DATASETS:
